@@ -1,23 +1,19 @@
-## Ce qui change en 0.2.5
+## Ce qui change en 0.2.6
 
-Tout tourne autour d'une question posée par le club : peut-on préparer les
-concours à l'avance ? On pouvait déjà, mais il fallait retrouver le bon fichier
-dans l'Explorateur de Windows le jour venu.
+Le classement se recalcule à chaque score saisi, mais rien ne disait s'il était
+acquis ou s'il allait encore bouger. Il le dit maintenant, aux trois endroits
+qui l'affichent — l'onglet Classement, l'écran de saisie des scores et l'écran
+public sur la télé :
 
-- **Mes concours**, en haut de l'écran : la liste de vos concours, avec pour
-  chacun son nom, sa date et son nombre d'équipes. Vous reprenez celui que vous
-  voulez d'un clic, sans passer par les fichiers.
-- **« Nouveau concours » n'efface plus rien.** Le concours que vous quittez se
-  range dans cette liste, et une phrase vous dit où il est parti — avec le
-  bouton pour le ramener si vous vous êtes trompé.
-- Vous pouvez donc **préparer autant de concours que vous voulez**, des semaines
-  à l'avance. Pensez seulement à régler la **date de chacun** dans les Réglages,
-  sinon les feuilles de match porteront celle du jour où vous avez préparé.
-- Le **mode d'emploi imprimable** (onglet Réglages) explique tout cela.
+- **« Classement provisoire »** tant que des parties ne sont pas terminées, avec
+  le nombre de parties qui manquent.
+- Une fois tous les scores saisis, le classement annonce qu'il **ne bougera plus
+  jusqu'au prochain tirage**.
+- **« Classement final »** quand le concours est allé à son terme.
 
-Vos concours déjà enregistrés dans un fichier ne risquent rien : rien n'a changé
-au format. Ouvrez-les une fois par **Mes concours → Ouvrir un fichier…** et ils
-rejoignent la liste, où ils resteront.
+Le **bilan imprimé** porte un encadré quand on l'imprime en cours de concours :
+une feuille punaisée au club montre un podium qui a l'air d'un résultat, et rien
+ne permettait de savoir qu'il restait des parties à jouer.
 
 Pour mettre à jour, remplacez seulement l'exécutable : le dossier `donnees` posé
 à côté de lui garde le concours en cours.
