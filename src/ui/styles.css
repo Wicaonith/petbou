@@ -52,6 +52,11 @@ body {
 /* Sous un bouton, l'explication se place après lui : la marge passe donc au-dessus. */
 .carte-aide { margin: 12px 0 0; }
 
+/* L'état du classement se lit avant la méthode de départage : plus sombre que
+   `.aide`, qui s'efface volontairement. La marge haute négative le ramène
+   sous le titre, dont la marge basse était prévue pour le tableau. */
+.etat-classement { margin: -10px 0 12px; font-size: 15px; font-weight: 500; color: var(--texte); }
+
 /* ---------- Formulaires ---------- */
 label { display: block; font-size: 13px; font-weight: 600; color: var(--discret); margin-bottom: 6px; }
 input, select {
@@ -472,6 +477,14 @@ td .equipe-joueurs { color: var(--discret); font-size: 13px; }
   .bilan-tete { border-bottom: 2px solid #14532d; padding-bottom: 10px; margin-bottom: 18px; }
   .bilan-titre { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
   .bilan-sous { font-size: 12px; color: #555; margin-top: 4px; }
+
+  /* Imprimé en plein milieu d'une feuille qu'on punaise : un encadré, et non
+     une mention discrète. Sans fond — un aplat dépend du réglage « imprimer
+     les fonds », là où un trait sort toujours. */
+  .bilan-provisoire {
+    border: 2px solid #9a3412; border-radius: 6px; padding: 8px 12px; margin-bottom: 16px;
+    font-size: 13px; font-weight: 700; color: #9a3412; text-align: center;
+  }
 
   .bilan-podium { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: end; margin-bottom: 20px; }
   .bilan-podium .marche {

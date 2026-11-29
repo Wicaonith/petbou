@@ -1,6 +1,7 @@
 import {
   classementParTableau,
   dernierTour,
+  etatClassement,
   matchJoue,
   parEquipeId,
   type Ligne,
@@ -29,6 +30,7 @@ export function Bilan({ tournoi }: { tournoi: Tournoi }) {
   const joues = tournoi.matchs.filter((m) => matchJoue(m) && m.equipeB !== null).length
   const tours = dernierTour(tournoi.matchs)
   const parId = parEquipeId(tournoi.equipes)
+  const etat = etatClassement(tournoi)
 
   const joueursDe = (id: string) => parId.get(id)?.joueurs.map((j) => j.nom) ?? []
 
@@ -42,6 +44,22 @@ export function Bilan({ tournoi }: { tournoi: Tournoi }) {
           {tournoi.config.butScore} points · {dateFr(tournoi.date)}
         </div>
       </div>
+
+      {/* Une feuille punaisée au club ne dit pas quand elle a été imprimée, et
+          le podium qu'elle montre a l'air d'un résultat. C'est le seul des
+          trois écrans dont le lecteur ne peut pas vérifier lui-même où en est
+          le concours : le bandeau est donc au-dessus du podium, pas sous le
+          classement.
+
+          « Provisoire » vaut aussi entre deux tours : les scores ont beau être
+          tous saisis, il reste des parties à jouer, et c'est au résultat final
+          que cette feuille sera comparée. */}
+      {etat.quoi !== 'final' && (
+        <div className="bilan-provisoire">
+          Classement provisoire — le concours n’est pas terminé
+          {etat.quoi === 'provisoire' && `, ${etat.restent} partie${accord(etat.restent)} en cours`}
+        </div>
+      )}
 
       {podium.length === 3 && plusieurs && (
         <div className="bilan-section">

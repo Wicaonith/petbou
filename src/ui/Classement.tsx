@@ -1,5 +1,6 @@
 import {
   classementParTableau,
+  etatClassement,
   matchsDuGroupe,
   parEquipeId,
   type Section,
@@ -7,7 +8,7 @@ import {
 } from '../engine'
 import { NomEquipe } from './Equipe'
 import { Tableau } from './Tableau'
-import { accord, goalAverage } from './format'
+import { accord, goalAverage, libelleClassement } from './format'
 
 /**
  * Le classement, découpé par tableau quand le format en comporte plusieurs.
@@ -19,6 +20,7 @@ import { accord, goalAverage } from './format'
 export function Classement({ tournoi }: { tournoi: Tournoi }) {
   const sections = classementParTableau(tournoi)
   const vide = sections.every((s) => s.lignes.length === 0)
+  const { titre, detail } = libelleClassement(etatClassement(tournoi))
 
   if (vide) {
     return (
@@ -30,7 +32,10 @@ export function Classement({ tournoi }: { tournoi: Tournoi }) {
 
   return (
     <div className="carte">
-      <h2>Classement</h2>
+      <h2>{titre}</h2>
+      {/* Avant le départage, et non après : ce qui dit si l'ordre est acquis
+          passe avant la méthode qui l'a produit. */}
+      {detail && <p className="etat-classement">{detail}</p>}
       <p className="aide">
         Départage : victoires, puis goal-average (différence de points), puis points marqués,
         puis confrontation directe.

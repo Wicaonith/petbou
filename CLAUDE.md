@@ -25,7 +25,7 @@ L'orchestrateur (`src/engine/tournoi.ts`) ne connaît que cette interface.
 table `DRIVERS`.
 
 ```
-src/engine/       le moteur, TypeScript pur, zéro dépendance — 45 tests
+src/engine/       le moteur, TypeScript pur, zéro dépendance — 49 tests
   types.ts          modèle de domaine, interface Driver, et trois lectures
                     partagées : dernierTour(), matchsDuGroupe(), parEquipeId()
   tournoi.ts        orchestration : créer, tirer, lancer, saisir, terrains
@@ -87,7 +87,7 @@ plus à comprendre le jour du concours.
 ## Commandes
 
 ```sh
-npm test              # 57 tests : le moteur, et le rangement des concours
+npm test              # 61 tests : le moteur, et le rangement des concours
 npm run dev           # interface seule, dans le navigateur
 npm run build         # tsc -b && vite build
 npm run lint          # oxlint

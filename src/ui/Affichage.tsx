@@ -4,6 +4,7 @@ import {
   classementParTableau,
   dernierTour,
   enCours,
+  etatClassement,
   type Equipe,
   gereTerrains,
   type Match,
@@ -14,7 +15,7 @@ import {
 } from '../engine'
 import { NomEquipe } from './Equipe'
 import { Tableau } from './Tableau'
-import { accord, goalAverage, LIBELLE_FORMATION } from './format'
+import { accord, goalAverage, LIBELLE_FORMATION, libelleClassement } from './format'
 
 /**
  * Écran public, à projeter ou à brancher sur une télé du club.
@@ -109,7 +110,10 @@ export function Affichage({ tournoi, onFermer }: { tournoi: Tournoi; onFermer?: 
             </>
           ) : (
             <>
-          <div className="affichage-section">Classement</div>
+          {/* Le mot que les joueurs lisent de loin. À côté, la colonne de
+              gauche compte déjà les parties en cours : ici il ne faut que le
+              titre, qui dit si cet ordre est acquis. */}
+          <div className="affichage-section">{libelleClassement(etatClassement(tournoi)).titre}</div>
           <div className="affichage-table">
             {lignes.slice(0, 10).map((l) => (
               <div className={`affichage-rang${l.rang <= 2 ? ' tete' : ''}`} key={l.equipeId}>

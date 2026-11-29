@@ -6,6 +6,8 @@ import {
   classementParTableau,
   clePaire,
   dejaRencontrees,
+  enCours,
+  etatClassement,
   JOUEURS_PAR_EQUIPE,
   lancerProchainsMatchs,
   matchJoue,
@@ -604,5 +606,38 @@ describe('formations', () => {
     expect(JOUEURS_PAR_EQUIPE['tete-a-tete']).toBe(1)
     expect(JOUEURS_PAR_EQUIPE.doublette).toBe(2)
     expect(JOUEURS_PAR_EQUIPE.triplette).toBe(3)
+  })
+})
+
+describe('état du classement', () => {
+  it('ne qualifie rien tant que rien n’est lancé', () => {
+    expect(etatClassement(tournoi(12, 'suisse')).quoi).toBe('avant')
+  })
+
+  it('le dit provisoire tant qu’une partie n’a pas son score, et les compte', () => {
+    const lance = lancerProchainsMatchs(tournoi(12, 'suisse'))
+    const attente = enCours(lance)
+    const etat = etatClassement(lance)
+    expect(etat).toEqual({ quoi: 'provisoire', restent: attente.length })
+
+    // Un seul score saisi ne suffit pas : c'est précisément le moment où
+    // l'écran laissait croire à un ordre acquis.
+    const unSeul = saisirScore(lance, attente[0].id, 13, 7)
+    expect(etatClassement(unSeul)).toEqual({ quoi: 'provisoire', restent: attente.length - 1 })
+  })
+
+  it('l’arrête entre deux tours, quand tout est saisi mais que le concours continue', () => {
+    let t = lancerProchainsMatchs(tournoi(12, 'suisse', { nbTours: 3 }))
+    for (const m of enCours(t)) t = saisirScore(t, m.id, 13, 7)
+    expect(termine(t)).toBe(false)
+    expect(etatClassement(t).quoi).toBe('arrete')
+  })
+
+  it('ne le dit final qu’une fois le concours allé à son terme, dans les quatre formats', () => {
+    for (const format of Object.keys(DRIVERS) as FormatId[]) {
+      const { final } = jouer(tournoi(16, format))
+      expect(termine(final), format).toBe(true)
+      expect(etatClassement(final), format).toEqual({ quoi: 'final' })
+    }
   })
 })

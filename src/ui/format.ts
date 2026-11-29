@@ -1,4 +1,4 @@
-import type { Formation } from '../engine'
+import type { EtatClassement, Formation } from '../engine'
 
 /**
  * Mises en forme partagées par les écrans et les documents imprimés.
@@ -53,4 +53,39 @@ export const LIBELLE_FORMATION: Record<Formation, { singulier: string; pluriel: 
   'tete-a-tete': { singulier: 'tête-à-tête', pluriel: 'tête-à-tête' },
   doublette: { singulier: 'doublette', pluriel: 'doublettes' },
   triplette: { singulier: 'triplette', pluriel: 'triplettes' },
+}
+
+/**
+ * Le classement, nommé par ce qu'il vaut au moment où on le lit.
+ *
+ * Trois écrans l'affichent — l'onglet, l'écran de saisie et la télé — et le
+ * club doit y lire la même chose : un seul endroit écrit les mots, le moteur
+ * dit l'état. Le détail est séparé du titre parce que la télé n'a la place
+ * que du titre.
+ */
+export function libelleClassement(etat: EtatClassement): {
+  titre: string
+  detail: string | null
+} {
+  switch (etat.quoi) {
+    case 'provisoire':
+      return {
+        titre: 'Classement provisoire',
+        detail:
+          etat.restent > 1
+            ? `${etat.restent} parties ne sont pas terminées : il va encore bouger.`
+            : 'Une partie n’est pas terminée : il va encore bouger.',
+      }
+    case 'arrete':
+      return {
+        titre: 'Classement',
+        detail: 'Tous les scores sont saisis. Il ne bougera plus jusqu’au prochain tirage.',
+      }
+    case 'final':
+      return { titre: 'Classement final', detail: 'Le concours est allé à son terme.' }
+    // Rien n'est lancé : le classement ne vaut encore rien, et l'annoncer
+    // « provisoire » laisserait croire qu'il dit déjà quelque chose.
+    default:
+      return { titre: 'Classement', detail: null }
+  }
 }

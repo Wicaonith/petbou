@@ -127,6 +127,35 @@ export const enCours = (t: Tournoi): Match[] => t.matchs.filter((m) => !matchJou
 export const classementDe = (t: Tournoi): Ligne[] => classement(t.equipes, t.matchs)
 
 /**
+ * Ce que vaut le classement à l'instant où on le lit.
+ *
+ * Il se recalcule à chaque score saisi, et rien ne le disait : pendant un
+ * tour, les trois écrans qui l'affichent montraient un ordre encore mouvant
+ * sous le même mot que l'ordre final. Un joueur debout devant la télé ne peut
+ * pas savoir que deux parties manquent, et c'est à la table qu'on vient le
+ * contester.
+ *
+ * L'état se lit ici, les mots sont mis par l'interface : trois écrans doivent
+ * dire la même chose, et aucun n'a à redécouvrir la question.
+ */
+export type EtatClassement =
+  | { quoi: 'avant' }
+  /** Des parties sont lancées sans score : l'ordre va encore bouger. */
+  | { quoi: 'provisoire'; restent: number }
+  /** Tout est saisi, mais le concours continue : stable jusqu'au prochain tirage. */
+  | { quoi: 'arrete' }
+  | { quoi: 'final' }
+
+export function etatClassement(t: Tournoi): EtatClassement {
+  if (t.matchs.length === 0) return { quoi: 'avant' }
+  // Avant `enCours` : un concours terminé n'a plus de partie en attente, et
+  // l'ordre des deux questions ne doit pas pouvoir devenir la réponse.
+  if (termine(t)) return { quoi: 'final' }
+  const restent = enCours(t).length
+  return restent > 0 ? { quoi: 'provisoire', restent } : { quoi: 'arrete' }
+}
+
+/**
  * Le tirage tel qu'il serait s'il était validé maintenant, sans rien engager.
  *
  * C'est une fonction pure de (équipes, résultats, graine) : l'écran de tirage
