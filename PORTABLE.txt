@@ -35,6 +35,18 @@ Pensez malgré tout à cliquer sur « Enregistrer » en fin de journée : cela c
 un fichier que vous pouvez archiver et rouvrir n'importe où.
 
 
+POUR METTRE À JOUR LE LOGICIEL
+------------------------------
+Remplacez uniquement « Concours de petanque.exe » par celui de la nouvelle
+version. Ne touchez à rien d'autre.
+
+Surtout, n'effacez pas le dossier « donnees » et ne le remplacez pas par celui
+de la nouvelle version : c'est lui qui garde votre concours. Un concours
+préparé à l'avance s'y trouve, et serait perdu.
+
+Les nouvelles versions sont ici :
+https://github.com/Wicaonith/petbou/releases/latest
+
 SI LA FENÊTRE NE S'OUVRE PAS
 ----------------------------
 Le logiciel a besoin de « Microsoft Edge WebView2 », présent d'office sur

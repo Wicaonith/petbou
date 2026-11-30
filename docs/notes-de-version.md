@@ -1,3 +1,8 @@
+**Pour mettre à jour**, remplacez seulement l'exécutable, et laissez le dossier
+`donnees` à côté de lui : c'est lui qui garde le concours en cours, y compris
+un concours préparé à l'avance. Ne le remplacez pas par celui de la nouvelle
+version, il est vide.
+
 ## Ce qui change en 0.2.7
 
 Sur l'**écran public** — celui qu'on branche sur la télé du club — le mot
@@ -14,9 +19,6 @@ la télé.
 L'encadré ne sort que dans ce cas. Entre deux tours, le classement annonce
 simplement qu'il ne bougera plus jusqu'au prochain tirage ; à la fin, qu'il est
 définitif. Un encadré permanent n'aurait plus rien voulu dire.
-
-Pour mettre à jour, remplacez seulement l'exécutable : le dossier `donnees` posé
-à côté de lui garde le concours en cours.
 
 ---
 
