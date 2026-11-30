@@ -53,6 +53,8 @@ export function Affichage({ tournoi, onFermer }: { tournoi: Tournoi; onFermer?: 
   // Pendant les tableaux, l'arbre remplace le classement : il dit à la fois où
   // en est chacun et qui l'attend, ce que la liste des victoires ne dit pas.
   const tableaux = classementParTableau(tournoi).filter((s) => s.groupe !== undefined)
+  const etat = etatClassement(tournoi)
+  const { titre, detail } = libelleClassement(etat)
   const montre = useRotation(tableaux.length)
 
   // Avec un arbre, les derniers résultats sont déjà lisibles dedans : les
@@ -110,10 +112,16 @@ export function Affichage({ tournoi, onFermer }: { tournoi: Tournoi; onFermer?: 
             </>
           ) : (
             <>
-          {/* Le mot que les joueurs lisent de loin. À côté, la colonne de
-              gauche compte déjà les parties en cours : ici il ne faut que le
-              titre, qui dit si cet ordre est acquis. */}
-          <div className="affichage-section">{libelleClassement(etatClassement(tournoi)).titre}</div>
+          {/* Ce que vaut l'ordre affiché, à cinq mètres de l'écran. Le titre
+              seul ne suffisait pas : « provisoire » en petites capitales grises
+              se lit comme une étiquette de rubrique, pas comme un avertissement.
+              Tant que l'ordre peut bouger, le bloc est encadré et la raison
+              écrite dessous — un joueur qui se voit troisième veut savoir si
+              c'est acquis, et personne ne vient le lui demander. */}
+          <div className={`affichage-etat${etat.quoi === 'provisoire' ? ' bouge' : ''}`}>
+            <div className="affichage-section">{titre}</div>
+            {detail && <div className="affichage-pourquoi">{detail}</div>}
+          </div>
           <div className="affichage-table">
             {lignes.slice(0, 10).map((l) => (
               <div className={`affichage-rang${l.rang <= 2 ? ' tete' : ''}`} key={l.equipeId}>
