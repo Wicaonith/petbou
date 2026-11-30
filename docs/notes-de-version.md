@@ -1,19 +1,19 @@
-## Ce qui change en 0.2.6
+## Ce qui change en 0.2.7
 
-Le classement se recalcule à chaque score saisi, mais rien ne disait s'il était
-acquis ou s'il allait encore bouger. Il le dit maintenant, aux trois endroits
-qui l'affichent — l'onglet Classement, l'écran de saisie des scores et l'écran
-public sur la télé :
+Sur l'**écran public** — celui qu'on branche sur la télé du club — le mot
+« provisoire » était écrit en petites capitales grises, du même gris que le
+reste. À cinq mètres, il se lisait comme un titre de rubrique plutôt que comme
+un avertissement.
 
-- **« Classement provisoire »** tant que des parties ne sont pas terminées, avec
-  le nombre de parties qui manquent.
-- Une fois tous les scores saisis, le classement annonce qu'il **ne bougera plus
-  jusqu'au prochain tirage**.
-- **« Classement final »** quand le concours est allé à son terme.
+Tant que des parties sont en jeu, le classement est donc **encadré en orange**,
+et la raison est écrite juste dessous : « 3 parties ne sont pas terminées : il
+va encore bouger. » C'est le même encadré orange que sur le bilan imprimé, pour
+qu'un joueur reconnaisse le même avertissement sur la feuille punaisée et sur
+la télé.
 
-Le **bilan imprimé** porte un encadré quand on l'imprime en cours de concours :
-une feuille punaisée au club montre un podium qui a l'air d'un résultat, et rien
-ne permettait de savoir qu'il restait des parties à jouer.
+L'encadré ne sort que dans ce cas. Entre deux tours, le classement annonce
+simplement qu'il ne bougera plus jusqu'au prochain tirage ; à la fin, qu'il est
+définitif. Un encadré permanent n'aurait plus rien voulu dire.
 
 Pour mettre à jour, remplacez seulement l'exécutable : le dossier `donnees` posé
 à côté de lui garde le concours en cours.
